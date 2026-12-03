@@ -1,0 +1,15 @@
+# Blueprint для Render: онлайн-игра «ВЕРЮ — НЕ ВЕРЮ» (папка verju/)
+services:
+  - type: web
+    name: verju-ne-verju
+    runtime: node
+    plan: free
+    rootDir: verju
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /tmp/vnv-data

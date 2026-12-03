@@ -1,0 +1,226 @@
+.pcard {
+  --cw: 80px;
+  position: relative;
+  width: var(--cw);
+  height: calc(var(--cw) * 1.4);
+  border-radius: calc(var(--cw) * 0.09);
+  background:
+    radial-gradient(ellipse at 30% 20%, #fffdf7 0%, transparent 60%),
+    linear-gradient(160deg, #fffaf0 0%, var(--ivory) 55%, #efe5cf 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 0 0 1px rgba(80, 60, 20, 0.25),
+    0 4px 10px rgba(0, 0, 0, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+  color: #18181b;
+  font-family: var(--display);
+  font-variant-numeric: lining-nums;
+  user-select: none;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.pcard--red {
+  color: #c1121f;
+}
+
+.pcard__corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.95;
+  z-index: 2;
+}
+
+.pcard__corner--tl {
+  top: calc(var(--cw) * 0.05);
+  left: calc(var(--cw) * 0.06);
+}
+
+.pcard__corner--br {
+  bottom: calc(var(--cw) * 0.05);
+  right: calc(var(--cw) * 0.06);
+  transform: rotate(180deg);
+}
+
+.pcard__rank {
+  font-size: calc(var(--cw) * 0.23);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.pcard__suit {
+  font-size: calc(var(--cw) * 0.19);
+  font-family: 'Segoe UI Symbol', 'Apple Symbols', 'DejaVu Sans', sans-serif;
+}
+
+.pcard__body {
+  position: absolute;
+  inset: 12% 16%;
+}
+
+.pcard__pip {
+  position: absolute;
+  font-size: calc(var(--cw) * 0.2);
+  line-height: 1;
+  font-family: 'Segoe UI Symbol', 'Apple Symbols', 'DejaVu Sans', sans-serif;
+}
+
+.pcard__big {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--cw) * 0.5);
+  line-height: 1;
+  font-family: 'Segoe UI Symbol', 'Apple Symbols', 'DejaVu Sans', sans-serif;
+}
+
+.pcard__big--ace {
+  font-size: calc(var(--cw) * 0.62);
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.18));
+}
+
+.pcard__court {
+  position: absolute;
+  inset: 4% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--cw) * 0.05);
+  border: 1.5px solid currentColor;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8), inset 0 0 0 3px rgba(184, 137, 58, 0.6);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(232, 196, 109, 0.35), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(184, 137, 58, 0.08) 0 2px, transparent 2px 6px);
+  line-height: 1;
+}
+
+.pcard__court-ornament {
+  font-size: calc(var(--cw) * 0.17);
+  color: var(--gold-2);
+}
+
+.pcard__court-letter {
+  font-size: calc(var(--cw) * 0.38);
+  font-weight: 900;
+}
+
+.pcard__court-suit {
+  font-size: calc(var(--cw) * 0.17);
+  font-family: 'Segoe UI Symbol', 'Apple Symbols', 'DejaVu Sans', sans-serif;
+}
+
+/* рубашка */
+.pcard--back {
+  background:
+    repeating-linear-gradient(45deg, rgba(232, 196, 109, 0.16) 0 1.5px, transparent 1.5px 8px),
+    repeating-linear-gradient(-45deg, rgba(232, 196, 109, 0.16) 0 1.5px, transparent 1.5px 8px),
+    radial-gradient(circle at 50% 40%, #9b2335, #5e1020 70%, #3d0a15);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.pcard__back-inner {
+  position: absolute;
+  inset: 7%;
+  border-radius: calc(var(--cw) * 0.06);
+  border: 1.5px solid rgba(232, 196, 109, 0.8);
+  box-shadow: inset 0 0 0 3px rgba(94, 16, 32, 0.9), inset 0 0 0 4px rgba(232, 196, 109, 0.4);
+  display: grid;
+  place-items: center;
+}
+
+.pcard__monogram {
+  display: grid;
+  place-items: center;
+  width: calc(var(--cw) * 0.42);
+  height: calc(var(--cw) * 0.42);
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: radial-gradient(circle, #6e1423, #3d0a15);
+  color: var(--gold);
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: calc(var(--cw) * 0.26);
+  box-shadow: 0 0 10px rgba(232, 196, 109, 0.35);
+}
+
+.pcard--selected {
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 0 22px rgba(232, 196, 109, 0.8),
+    0 10px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* рука */
+.hand {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.hand__card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  border-radius: 8px;
+}
+
+.hand__card:disabled {
+  cursor: default;
+}
+
+.hand__card:disabled .pcard {
+  filter: brightness(0.92);
+}
+
+@media (hover: hover) {
+  .hand__card--selectable:hover .pcard {
+    transform: translateY(-10px);
+    box-shadow:
+      0 0 0 1px rgba(232, 196, 109, 0.7),
+      0 12px 22px rgba(0, 0, 0, 0.45);
+  }
+
+  .hand__card--selectable:hover .pcard--selected {
+    transform: none;
+  }
+}
+
+/* переворот при вскрытии */
+.flip {
+  position: relative;
+  width: 84px;
+  height: calc(84px * 1.4);
+  transform-style: preserve-3d;
+}
+
+.flip__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip__face--back {
+  transform: rotateY(180deg);
+}
+
+.flip--wrong .flip__face--front .pcard {
+  box-shadow:
+    0 0 0 3px var(--red),
+    0 0 24px rgba(215, 51, 59, 0.8);
+}
+
+.flip--ok .flip__face--front .pcard {
+  box-shadow:
+    0 0 0 3px var(--green),
+    0 0 24px rgba(47, 191, 113, 0.7);
+}
