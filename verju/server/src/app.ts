@@ -44,7 +44,7 @@ export async function createApp(config: AppConfig, opts: { rand?: RandomInt } = 
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'same-origin');
-    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    // Без X-Frame-Options: хостинги вроде Hugging Face Spaces показывают приложение во фрейме.
     next();
   });
   app.get('/api/health', (_req, res) => {
